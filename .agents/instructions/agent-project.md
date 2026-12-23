@@ -18,3 +18,58 @@ One row per skill this project authored: the `<aspect>-context` skills `project-
 
 | Skill | Trigger | Purpose |
 |---|---|---|
+
+## Context maps
+
+Read a generated map through the reader, never the raw HTML: `bun run context:map <slug> [--section <id>]`.
+
+| Map | Slug | Covers |
+|---|---|---|
+| Data model | `business-data-context` | Entities, flows, state machines, automatic processes and integrations of Bunkai TMS |
+
+## Project Assessment (Phase 1)
+
+Assessment Date: 2026-12-22
+
+### Testing Maturity: 2/4
+- Current state: Moderate
+- Test files: 575 (`*.test.ts` / `*.test.tsx`, co-located with source across `app/`, `lib/`, `components/`, `cli/`, `scripts/`, `apps/bunkai-cli/`)
+- Frameworks: `bun test` (unit, component and API-route tests); no E2E or integration framework configured in `package.json`
+- Coverage: unknown (no coverage script or config in `package.json`)
+
+### Documentation State: Partial
+- README: yes, but `README.md` is upstream boilerplate rather than product documentation
+- API docs: yes — `api/openapi.json`, `public/openapi.json`, `/api/openapi`, `/api/docs` (Scalar)
+- Architecture: yes — `docs/architectures/`, `docs/setup/`, `.context/SRS/`, `.context/business/business-data-map.md`, `docs/presentations/`
+- Setup guide: yes — `docs/setup/README.md` and `README.md`
+
+### Code Quality
+- [x] ESLint: configured (`eslint.config.js`, `lint:check` script)
+- [x] Prettier: configured (`.prettierrc`, `format:check` script)
+- [x] TypeScript: strict (`tsconfig.json` `strict: true`, `typecheck` script)
+- [x] Pre-commit hooks: configured (`.husky/pre-commit`, `pre-push`, `commit-msg`, lint-staged + oxlint)
+
+### CI/CD Maturity: None
+
+### Identified Risks
+
+| Risk | Severity | Evidence (path only) | Mitigation |
+|------|----------|----------------------|------------|
+| No CI workflow in target repository | MEDIUM | `vercel.json` | Confirm with owner where CI runs; add a workflow running `bun test`, `typecheck`, `lint:check` on pull requests |
+| No E2E or integration automation suite | MEDIUM | `package.json` | Add E2E coverage for the critical flows (workspace onboarding, ATC authoring, run execution, bug filing, billing gates) once Phase 4 defines the flows |
+| Outdated or vulnerable dependencies not audited | MEDIUM | `package.json` | Run `bun audit` and dependency review in a networked environment; track findings |
+| Environment variable name drift between example and code | MEDIUM | `.env.example` | Reconcile `.env.example` with `lib/env.ts` and `middleware.ts`; confirm deployed names with owner (values stay in `.env` / Vercel settings) |
+| Legacy product docs drift from shipped code | LOW | `.context/business/domain-glossary.md` | Use code and migrations as source of truth; refresh docs via `business-domain-context` refresh after approval |
+| Hardcoded secrets in source | LOW | `app/design-tokens/page.tsx` | None found in discovery sweep; only design-token constants and placeholder examples matched |
+
+### Phase Prioritization
+
+- Phase 1: Extended, rich domain model (56 tables, 160 migrations) and extensive legacy docs that have drifted; glossary and data map need careful synthesis
+- Phase 2: Normal, infrastructure is a single Next.js repository on Vercel + Supabase; CI and monitoring are absent and tracked as gaps
+- Phase 3: Normal, API surface is large but documented by `api/openapi.json`; needs endpoint grouping
+- Phase 4: Extended, many user journeys and roles across authoring, execution, bugs, billing, notifications and chat
+
+### Blockers
+- [ ] None blocking Phase 1 completion.
+- [ ] Confirm production and QA URLs (`environments.production.*` and `environments.qa.*` are `null` in `.agents/project.yaml`).
+- [ ] Confirm CI/CD location and visibility (no workflow files in the target repository).
