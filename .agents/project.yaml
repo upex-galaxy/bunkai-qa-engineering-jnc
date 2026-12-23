@@ -135,14 +135,15 @@ qa:
           'lib/api/user-jwt.ts',
           'lib/auth/**',
           'app/api/v1/auth/**',
+          'app/api/v1/tokens/**',
           'app/auth/**',
           'middleware.ts',
         ]
       reason: Every request enters through session or PAT auth; a failure locks users out or leaks credentials.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: Workspace isolation & membership
       match:
         [
@@ -152,12 +153,15 @@ qa:
           'lib/supabase/with-workspace.ts',
           'lib/workspaces/**',
           'lib/api/principal.ts',
+          'app/api/v1/invites/**',
+          'app/api/v1/workspaces/[id]/invites/**',
+          'app/api/v1/workspaces/[id]/members/**',
         ]
       reason: Tenant data boundaries and role checks decide what each workspace member can read or change.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: ATC, test and run execution & evidence
       match:
         [
@@ -180,8 +184,8 @@ qa:
       reason: Core test management data and uploaded evidence; corruption or loss breaks the product's primary value.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: CI ingestion & JUnit mapping
       match:
         [
@@ -200,8 +204,8 @@ qa:
       reason: Automated pipeline submissions create runs and test results at volume; a parser or idempotency defect corrupts history.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: Billing & Stripe webhooks
       match:
         [
@@ -215,8 +219,8 @@ qa:
       reason: Entitlements and subscription state come from Stripe webhooks; duplicate or missed events bill wrongly or change plans.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: Workspace export & deletion
       match:
         [
@@ -232,8 +236,8 @@ qa:
       reason: Export, soft delete, restore and purge are irreversible data flows with retention deadlines.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: Jira integration & imports
       match:
         [
@@ -248,8 +252,8 @@ qa:
       reason: External tracker sync and bulk imports write into workspace projects and store encrypted credentials.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
     - name: Notifications & digest email
       match:
         [
@@ -265,8 +269,8 @@ qa:
       reason: Assignment and digest mail reach external recipients on a schedule; wrong audience or retries send duplicate or misdirected mail.
       proposed_by: project-discovery
       proposed_on: 2026-12-22
-      signed_by: null
-      signed_on: null
+      signed_by: Jaider Niño
+      signed_on: 2026-12-23
   # QA process epics — buckets that hold QA artifacts so they never pollute product epics/roadmap.
   # FOUR QA-process epics form the QA-governance cluster: Test Plans parent to `master_test_plan_epic`;
   # Test (TC) issues parent to `test_repository_epic`; Test Executions/Preconditions/Test Sets parent to
@@ -280,7 +284,7 @@ qa:
       name: QA Master Test Plan # the MTP — parent of every Test Plan (FTP/STP/ATP and the long-lived RTP); its description IS
       # the plan (section `## Master Test Plan`, cached at .context/PBI/qa-artifacts/master-test-plan.md) + points to the
       # official QA repo; cross-linked to the 3 sibling QA epics
-      key: null # discovered/created at runtime, then cached here (e.g. PROJ-100)
+      key: BK-514 # discovered/created at runtime, then cached here (e.g. PROJ-100)
     test_repository_epic:
       name: QA Test Repository # convention name; holds every Test (TC) issue
       key: null # discovered/created at runtime, then cached here (e.g. PROJ-456)
