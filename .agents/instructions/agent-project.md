@@ -26,6 +26,8 @@ Read a generated map through the reader, never the raw HTML: `bun run context:ma
 | Map | Slug | Covers |
 |---|---|---|
 | Data model | `business-data-context` | Entities, flows, state machines, automatic processes and integrations of Bunkai TMS |
+| User journeys | `business-e2e-context` | Personas, permission matrix, journeys, feature catalog with business rules, CRUD matrix and QA relevance |
+| API | `business-api-context` | Auth tiers and token flow, critical API journeys, architecture and integrations behind the API |
 
 ## Project Assessment (Phase 1)
 
