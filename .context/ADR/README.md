@@ -95,6 +95,7 @@ Who authors: a human QA architect / lead directly, **or** an AI workflow that de
 | [ADR-0029](./ADR-0029-orchestration-doctrine-as-a-user-level-skill.md) | The orchestration doctrine moves to the user-level skill `agent-orchestration`; `orca-orchestration` becomes a stub and the repo parts live in `agentic-qa-core/references/fleet-*.md` | Accepted | none | none |
 | [ADR-0030](./ADR-0030-sprint-board-ask-writer-and-decision-dock.md) | Sprint Board asks have one locked writer, only the page writes as the owner, and the Decision dock publishes nothing | Accepted | ADR-0023 (§Decision points 1, 4 and 8, amended) | — |
 | [ADR-0031](./ADR-0031-agents-md-without-claude-md.md) | No `CLAUDE.md`: every harness reads `AGENTS.md` natively; `.agents/skills` is the one skills copy behind a generated link; one shell reader refuses secret reads on every harness | Accepted | ADR-0012 (the `CLAUDE.md` shim) | — |
+| [ADR-0032](./ADR-0032-api-second-user-tenant-isolation.md) | Tenant isolation is verified through the API as a second user, not through the QA database roles | Accepted | — | — |
 
 > Keep this table in sync whenever an ADR is added or its status changes. It is the fast index every session reads first.
 
