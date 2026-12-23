@@ -453,7 +453,7 @@
             RPC snapshots the chain into <code>run_atcs</code> and <code>run_steps</code> with status <code>pending</code>,
             records the executor identity and emits <code>run.started</code>.</li>
           <li>The runner reads the Run through the API (including the per-step snapshot) and submits each step result
-            through <code>POST /api/v1/runs/{id}/steps/{stepId}/result</code> (RPC <code>bunkai_mark_run_step</code>). The
+            through <code>POST /api/v1/runs/{id}/steps/{stepId}/mark</code> (RPC <code>bunkai_mark_run_step</code>). The
             RPC recomputes the parent <code>run_atcs</code> status from child statuses and updates
             <code>runs.updated_at</code>; a <code>run_step.marked</code> activity row is written outside the Activity Stream
             allowlist.</li>
@@ -560,7 +560,7 @@
             archive, uploads it to the private <code>workspace-exports</code> Storage bucket and marks the row
             <code>completed</code> with a 168-hour expiry.</li>
           <li><strong>Download.</strong> The owner requests a download through the export download route, which resolves the
-            archive path and returns a short-lived signed URL; an expired export cannot be downloaded.</li>
+            archive path and streams the ZIP through the API, with no signed URL; an expired export cannot be downloaded.</li>
           <li><strong>Soft deletion.</strong> The owner requests deletion through <code>bunkai_request_workspace_deletion</code>.
             The workspace is marked <code>deleted_at</code> and a <code>workspace_deletions</code> snapshot row records
             membership and row counts plus a purge deadline; member access is blocked before the purge.</li>
