@@ -404,9 +404,9 @@ git_strategy:
     # `apply` preserves the host's side for accepted fields instead of deriving its own rule.
     accepted_divergences:
       - field: main.required_checks
-        reason: edd/evidence has never reported because GitHub starts no automatic workflow here yet; the other five checks are required
+        reason: edd/evidence is not required until it has passed on a pull request of this repository; the other five checks are required
       - field: repo.pull_request_target
-        reason: the evidence workflow stays blocked until automatic workflows run and the owner approves this event
+        reason: GitHub blocks this event in public repositories; it only feeds the EDD Ready comment, and an Actions policy to allow it waits for the owner's decision
   # OPTIONAL, absent by default. Absent means every protected branch uses policy: above, the
   # behaviour of a project that never declared these keys. Both are gate keys, and
   # `bun run edd check` refuses a malformed one with the key named. Declared, nothing enforces
