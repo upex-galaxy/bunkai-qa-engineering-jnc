@@ -24,6 +24,7 @@
  *   import { config, env } from '@variables';
  */
 
+import { TOKEN_LIFETIME_SECONDS, TOKEN_REQUEST } from './tokenRequest';
 import {
   BROWSER_CONFIG,
   CORE_ENV,
@@ -163,9 +164,9 @@ export const config = {
     loginEndpoint: '/v1/auth/signin',
     tokenEndpoint: '/v1/auth/signin', // Endpoint to intercept for token (used by page.waitForResponse)
     meEndpoint: '/v1/me',
-    tokenLifetimeSeconds: 86400, // 24 hours (1 day)
+    tokenLifetimeSeconds: TOKEN_LIFETIME_SECONDS,
     // Every sign-in mints a personal access token that never expires unless the request says so.
-    tokenRequest: { pat_name: 'qa-automation', pat_expires_in_days: 1 },
+    tokenRequest: TOKEN_REQUEST,
     // Storage paths for authenticated sessions
     storageStatePath: '.auth/user.json',
     apiStatePath: '.auth/api-state.json',

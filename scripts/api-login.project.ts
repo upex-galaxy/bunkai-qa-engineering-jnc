@@ -56,7 +56,7 @@
 
 import type { ApiLoginContext, ExtractedToken } from './lib/api-login-core';
 
-import { config } from '@variables';
+import { TOKEN_LIFETIME_SECONDS, TOKEN_REQUEST } from '../config/tokenRequest';
 
 /**
  * Environments accepted as the positional argument. MUST match the
@@ -74,7 +74,7 @@ export function buildAuthPayload(
   password: string,
   _context: ApiLoginContext,
 ): Record<string, unknown> {
-  return { email, password, ...config.auth.tokenRequest };
+  return { email, password, ...TOKEN_REQUEST };
 }
 
 /**
@@ -89,7 +89,7 @@ export function extractTokenFromResponse(
   return {
     accessToken: pat.token ?? '',
     tokenType: 'Bearer',
-    expiresIn: config.auth.tokenLifetimeSeconds,
+    expiresIn: TOKEN_LIFETIME_SECONDS,
     refreshToken: null,
   };
 }
