@@ -56,6 +56,8 @@
 
 import type { ApiLoginContext, ExtractedToken } from './lib/api-login-core';
 
+import { config } from '@variables';
+
 /**
  * Environments accepted as the positional argument. MUST match the
  * `Environment` union in config/variables.ts (add 'qa' / 'production' in both
@@ -72,24 +74,22 @@ export function buildAuthPayload(
   password: string,
   _context: ApiLoginContext,
 ): Record<string, unknown> {
-  return { email, password };
+  return { email, password, ...config.auth.tokenRequest };
 }
 
 /**
- * Extract the token fields from the auth response.
- * Override if your API returns tokens in a different shape.
- *
- * Expected response format (default):
- *   { access_token: string, token_type: string, expires_in: number, refresh_token?: string }
+ * Bunkai returns the Bearer token as `pat.token`; `session` holds the browser
+ * session, which the API does not accept as a Bearer credential.
  */
 export function extractTokenFromResponse(
   body: Record<string, unknown>,
   _context: ApiLoginContext,
 ): ExtractedToken {
+  const pat = (body.pat ?? {}) as { token?: string };
   return {
-    accessToken: String(body.access_token ?? ''),
-    tokenType: String(body.token_type ?? 'Bearer'),
-    expiresIn: Number(body.expires_in ?? 86400),
-    refreshToken: body.refresh_token ? String(body.refresh_token) : null,
+    accessToken: pat.token ?? '',
+    tokenType: 'Bearer',
+    expiresIn: config.auth.tokenLifetimeSeconds,
+    refreshToken: null,
   };
 }
