@@ -29,6 +29,14 @@ Read a generated map through the reader, never the raw HTML: `bun run context:ma
 | User journeys | `business-e2e-context` | Personas, permission matrix, journeys, feature catalog with business rules, CRUD matrix and QA relevance |
 | API | `business-api-context` | Auth tiers and token flow, critical API journeys, architecture and integrations behind the API |
 
+## Test framework
+
+- **Sign-in:** the tests use an email and password account. The API setup calls the sign-in endpoint in `config/variables.ts` and sends the personal access token it returns as Bearer; the UI setup saves the browser session. Both store their state in `.auth/`.
+- **Tokens:** every sign-in creates a personal access token on the test account. The API setup asks for a short expiry (`config/tokenRequest.ts`); the screen cannot, so its tokens stay until someone revokes them.
+- **API types:** `bun run api:sync` generates `api/openapi-types.ts` from the spec the staging app publishes. Components import `@schemas`, not `@openapi`.
+- **Public reports:** this repository is public. CI records no trace, and the suite workflows skip the raw Playwright folders; only the scrubbed Allure results are uploaded.
+- **Shared data:** staging uses the same Supabase project as production, so a test creates only data it can identify and clean up.
+
 ## Project Assessment (Phase 1)
 
 Assessment Date: 2026-12-22
