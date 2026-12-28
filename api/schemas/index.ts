@@ -7,11 +7,11 @@
  *
  * Usage:
  *   import type { LoginPayload, TokenResponse } from '@schemas/auth.types';  // preferred
- *   import type { LoginPayload, Booking } from '@schemas';                   // cross-domain
+ *   import type { LoginPayload, Project } from '@schemas';                   // cross-domain
  */
 
 export type * from './auth.types';
 
 // Add new domain facades here:
-// export type * from './bookings.types';
+// export type * from './projects.types';
 // export type * from './users.types';

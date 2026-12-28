@@ -20,7 +20,6 @@ const baseURL = config.baseUrl;
 export default defineConfig({
   testDir: './tests',
   testMatch: /.*\.test\.ts/,
-  testIgnore: ['**/module-example/**'],
 
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
