@@ -20,8 +20,6 @@ const baseURL = config.baseUrl;
 export default defineConfig({
   testDir: './tests',
   testMatch: /.*\.test\.ts/,
-  // Exclude example files - they are reference templates, not functional tests
-  testIgnore: ['**/module-example/**'],
 
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
@@ -86,7 +84,8 @@ export default defineConfig({
     // local value, and `retries: 0` above means there is never a first retry —
     // so a local failure produced no trace at all, which is the one artifact
     // you need for the failure you just got.
-    trace: 'retain-on-failure',
+    // Off in CI: the reports are public and a trace carries the signed-in session.
+    trace: env.isCI ? 'off' : 'retain-on-failure',
     screenshot: config.reporting.screenshotOnFailure ? 'only-on-failure' : 'off',
     video: env.isCI && config.reporting.videoOnFailure ? 'retain-on-failure' : 'off',
     headless: env.isCI || config.browser.headless,
@@ -115,12 +114,13 @@ export default defineConfig({
     // ============================================
     // `trace: 'off'` wherever a credential is typed: a trace holds it, and the published report
     // carries the trace. A spec that types one declares `test.use({ trace: 'off' })` itself.
+    // Screenshots and video show the typed email, so the sign-in screen records neither.
     {
       name: 'ui-setup',
       testMatch: /ui-auth\.setup\.ts/,
       testDir: './tests/setup',
       dependencies: ['global-setup'],
-      use: { trace: 'off' },
+      use: { trace: 'off', screenshot: 'off', video: 'off' },
     },
     {
       name: 'api-setup',

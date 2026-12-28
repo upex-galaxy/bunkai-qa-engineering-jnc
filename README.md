@@ -1,59 +1,27 @@
-<div align="center">
+# Bunkai QA Engineering
 
-<pre>
-                  ░█████  ░██████ ░███████░███   ░██░████████░██ ░██████                         
-                 ░██  ░██░██      ░██     ░████  ░██   ░██   ░██░██                              
-                 ░███████░██  ░███░█████  ░██░██ ░██   ░██   ░██░██                              
-  ██████████     ░██  ░██░██   ░██░██     ░██ ░██░██   ░██   ░██░██                              
-  ██▀▀▀▀▀▀██     ░██  ░██ ░██████ ░███████░██  ░████   ░██   ░██ ░██████                         
-  ██ ◉  ◉ ██     ░░   ░░  ░░░░░░  ░░░░░░░ ░░   ░░░░    ░░    ░░  ░░░░░░                          
-  ██   3  ██                                                                                     
-  ██████████     ░███████░███   ░██ ░██████ ░██░███   ░██░███████░███████░██████                 
-   ██    ██      ░██     ░████  ░██░██      ░██░████  ░██░██     ░██     ░██  ░██                
-                 ░█████  ░██░██ ░██░██  ░███░██░██░██ ░██░█████  ░█████  ░██████                 
-                 ░██     ░██ ░██░██░██   ░██░██░██ ░██░██░██     ░██     ░██  ░██                
-                 ░███████░██  ░████ ░██████ ░██░██  ░████░███████░███████░██  ░██                
-                 ░░░░░░░ ░░   ░░░░  ░░░░░░  ░░ ░░   ░░░░ ░░░░░░░ ░░░░░░░ ░░   ░░                 
-                               Quality Assurance Engineer                                        
-</pre>
+Automated tests and QA workflow for [Bunkai](https://bunkai.upexgalaxy.com), the test management system of UPEX Galaxy. The tests use Playwright and TypeScript on the KATA architecture; the workflow runs through agent skills. The repository was created from [agentic-qa-boilerplate](https://github.com/upex-galaxy/agentic-qa-boilerplate).
 
-<h3>The QA workflow, but AI runs it.</h3>
-
-<p><i>From test plan to regression suite to release sign-off. Built for real QA teams shipping real test cases — every phase has a skill. You decide what to verify.</i></p>
-
-<br />
-
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Bun](https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white)](https://bun.sh/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-EAB308?style=for-the-badge)](https://opensource.org/licenses/MIT)
-
-</div>
-
-<br />
-<br />
-
-<div align="center">
-
-### Get started in one command
-
-</div>
+## Get started
 
 ```bash
-bunx create-agentic-qa@latest <your-repo-name>
+git clone https://github.com/upex-galaxy/bunkai-qa-engineering-jnc.git
+cd bunkai-qa-engineering-jnc
+bun install
+bun run pw:install
+cp .env.example .env     # then type the staging test user in .env
+bun run test:smoke
 ```
 
-<div align="center">
+The tests sign in with an email and password account. An account that only signs in through GitHub does not work.
 
-<sub><b>One command.</b> Downloads · scrubs git history · renames the project · runs <code>bun install</code> · launches the installer, which opens a local page in your browser.</sub>
+`bun setup` configures the agent side (skills, MCP servers, memory); `bun run setup:doctor` checks it.
 
-</div>
-
-<br />
 <br />
 
 ## Prerequisites
 
-Before running `bunx create-agentic-qa@latest` or `bun install && bun setup`, install the **hard blockers**. The installer's preflight checks everything else in seconds, before anything is written, and shows the exact install command or URL for whatever is missing — but front-loading these saves a fail-and-retry loop.
+Before running `bun install && bun setup`, install the **hard blockers**. The installer's preflight checks everything else in seconds, before anything is written, and shows the exact install command or URL for whatever is missing — but front-loading these saves a fail-and-retry loop.
 
 ### Hard blockers (the preflight stops the run until they are fixed)
 
@@ -114,78 +82,27 @@ Nothing blocks install, update or `setup:doctor`: a value is validated by the co
 
 | Goal                                                  | What to read / run                                                                                                                                                                                     |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Start a new project — magic command (recommended)** | `bunx create-agentic-qa@latest <your-repo-name>` — official scaffolder ([npm](https://www.npmjs.com/package/create-agentic-qa))                                                                               |
-| **Start a new project — GitHub "Use this template"**  | Click [**Use this template**](https://github.com/upex-galaxy/agentic-qa-boilerplate/generate) → clone your new repo → `bun install && bun setup` (see [Other ways to start](#other-ways-to-start)) |
-| **Contribute to the boilerplate itself**              | `git clone …` then `bun install && bun setup` (see [Other ways to start](#other-ways-to-start))                                                                                                    |
 | **Get oriented before installing**                    | `bun run onboarding` — opens the docs site on its "Empezar aquí" page (`docs/core/empezar-aqui.html`)                                                                                                   |
 | **Understand the methodology**                        | `bun run docs` → Metodología ([IQL](docs/core/metodologia/iql.html), [how this repo implements it](docs/core/metodologia/este-repo.html)); official site: [upexgalaxy.com/metodologia](https://www.upexgalaxy.com/metodologia) |
 | **Browse the human docs**                             | `bun run docs` — local HTML site (setup guides, methodology, exploration); add your own pages under any `docs/` folder except `docs/core/`                                                                |
 | **See what `bun setup` configures**               | [`INSTALLER.md`](INSTALLER.md) — run `bun run setup:doctor` after setup                                                                                                                               |
 | **You're an AI agent**                                | [`AGENTS.md`](AGENTS.md) (auto-loaded each session on every supported harness; it routes to `.agents/instructions/`)                                                                                    |
 
-> First-timers, use the scaffolder. It handles tarball download, git scrub, rename, `bun install`, and the installer in one shot. The manual clone is for people hacking on the boilerplate itself.
-
 <br />
 
-## What this is
+## QA lifecycle
 
-A starter for QA teams that want AI agents driving the testing workflow — not isolated test snippets, but the whole loop. Plan a sprint, document test cases in Jira/Xray, write KATA-compliant Playwright tests, run regression, sign off the release. One workflow skill per stage covers the phases; the catalogue is `.agents/skills/REGISTRY.md`. Support skills handle the chores around them, each one selected by name plus mode. The development half (project foundation, sprint dev, deploys) lives in [agentic-dev-boilerplate](https://github.com/upex-galaxy/agentic-dev-boilerplate) — pair them or use one.
-
-<br />
-
-## Scaffold a new project
-
-`create-agentic-qa` is the official scaffolder ([npm](https://www.npmjs.com/package/create-agentic-qa), source in [`packages/create-agentic-qa/`](packages/create-agentic-qa/)). One command, full setup:
+One workflow skill per stage; the catalogue is `.agents/skills/REGISTRY.md`.
 
 ```bash
-bunx create-agentic-qa@latest <your-repo-name>
-cd <your-repo-name>
-```
-
-What it does:
-
-1. Downloads `upex-galaxy/agentic-qa-boilerplate` (latest `main`) as a tarball — no git history.
-2. Rewrites `package.json` name + `.agents/project.yaml` `project.project_name` (and `project.project_key` when `--project-key` is passed).
-3. Initializes a fresh `git init -b main` with an initial commit.
-4. Runs `bun install`.
-5. Hands off to `bun setup`, which opens a local page in your browser (or stays in the terminal where there is no screen, see [`INSTALLER.md`](INSTALLER.md#where-the-run-is-shown)) — Engram memory, the committed skills under `.agents/skills/`, community skills, the MCP servers `.mcp.json` declares, where secrets live (`.env` by default, or a secret manager), `.env`, optional `gh repo create`. It records the agents you pick in `harnesses:` (`.agents/project.yaml`) and offers to delete the files of the harnesses you left out, and its last step retires plaintext MCP credential copies an older version left.
-
-Useful flags (full list in [`packages/create-agentic-qa/README.md`](packages/create-agentic-qa/README.md)):
-
-| Flag                           | Effect                                                          |
-| ------------------------------ | --------------------------------------------------------------- |
-| `--here`                       | Bootstrap into the current directory instead of a new one.      |
-| `--template <ref>`             | Pin to a branch / tag / SHA instead of `main`.                  |
-| `--template-repo <owner/repo>` | Use a fork instead of `upex-galaxy/agentic-qa-boilerplate`.     |
-| `--project-key UPEX`           | Pre-fill the Jira project key (otherwise prompted).             |
-| `--no-install` / `--no-setup`  | Skip `bun install` or the installer (`bun setup`).              |
-| `--non-interactive`            | Auto-pick defaults (also auto-detected when no TTY is present). |
-
-Then continue with the per-project workflow:
-
-```bash
-# Optional: open the docs site on its "Empezar aquí" page
-bun run onboarding
-
-# Optional, Claude Code only: configure the statusline in a SEPARATE terminal
-bunx -y ccstatusline@latest
-
-# Drive the QA lifecycle inside the agent:
 /agentic-qa-onboard     # first-time orientation tour
-/project-discovery      # reverse-engineer the target app into the domain + infra context maps
-/test-framework-adaptation        # wire KATA to the target stack (auth, vars, CI, MCP) — run once after discovery
-/shift-left-testing     # Shift-Left: pre-sprint AC refinement on backlog batch
+/shift-left-testing     # pre-sprint AC refinement on a backlog batch
 /sprint-testing         # in-sprint manual QA per ticket (plan + execute + report)
-/sprint-conductor       # run the sprint as a fleet of sprint-testing workers, watched from the Sprint Board (needs Orca)
 /exploratory-testing    # ticket-free exploration of a flow, module or the whole app
 /test-documentation     # TMS docs + ROI scoring (Candidate / Manual / Deferred)
 /test-automation        # KATA Plan -> Code -> Review
 /regression-testing     # CI execution + GO / CAUTION / NO-GO
 ```
-
-> Don't chain `bun run onboarding && bun setup` — the docs server is blocking and the chain deadlocks. Run them as separate steps.
-
-> `bunx -y ccstatusline@latest` is Claude Code-only and optional. Run it from a plain terminal with NO agent running — concurrent TUIs fight over stdin and the configurator silently breaks. OpenCode users can add the `opencode-subagent-statusline` plugin to their own global config instead (OpenCode 1 only; see `INSTALLER.md`); the shared `opencode.jsonc` carries no cosmetic plugins.
 
 <br />
 
@@ -207,71 +124,6 @@ Open the harness directly: no wrapper, no script. Starting it inside `varlock ru
 **Codex Desktop** consumes the same repository configuration as the CLI — no second convention, no extra directory. Opened from Finder or the Dock it has no process environment, which is why every MCP server that needs `.env` values starts through the `.env` loader (the same one `.mcp.json` and `opencode.jsonc` use) instead of relying on `env_vars`: run `bun install` once (the loader is the `varlock` devDependency) and keep a filled `.env` at the project root. A worktree the Codex app creates gets `.env`, `.auth/` and the synced `api/openapi.json` from the committed `.worktreeinclude`. Two caveats apply to CLI and Desktop alike: Codex loads the project's `.codex/` config and hooks **only in a repository you have marked trusted** (`bun run setup:doctor` reports that trust on its own line, because it is runtime state no file check can verify), and a remote MCP you add at user level should authenticate with `codex mcp login` (OAuth), because `--bearer-token-env-var` reads the same process environment a Dock launch does not have.
 
 Nothing needs `.env` exported into your shell, and no secret is: each process loads its own config. The Bun scripts (`bun run jira:*`, `bun run api:login`, `bun xray`) read `.env` through Bun's own autoload, `acli` uses its stored login (`acli jira auth login`) and `gh` its keyring.
-
-<br />
-
-<details>
-<summary><b>Other ways to start</b> — GitHub template flow + manual clone for contributors</summary>
-
-<br />
-
-### Use this template (GitHub)
-
-Prefer to start your project **on GitHub from day one** (your own repo, your own remote, full history under your account)? Use GitHub's native template flow:
-
-1. Click [**Use this template → Create a new repository**](https://github.com/upex-galaxy/agentic-qa-boilerplate/generate) on the boilerplate's GitHub page.
-2. Pick owner + name for your new repo, choose visibility, create.
-3. Clone YOUR new repo locally:
-
-   ```bash
-   git clone https://github.com/<your-org>/<your-repo>.git
-   cd <your-repo>
-   ```
-
-4. Install + configure:
-
-   ```bash
-   bun install
-   bun setup        # Engram, skills, community skills, .env wiring, MCPs
-   ```
-
-   The template copies the boilerplate's own filled `.agents/project.yaml` (its `MAINTAINER COPY:` header line says so). The project-metadata step (`bun run agents:setup`) detects it and offers to replace it with the blank template before asking anything; accept. Without a TTY, pass the consent explicitly: `bun run agents:setup --non-interactive --reseed`.
-
-5. (Optional) Rename the project inside the codebase: edit `package.json` → `name`, and `.agents/project.yaml` → `project.project_name`.
-
-> **The magic command does this better.** `bunx create-agentic-qa@latest <your-repo-name>` does everything the template flow does **plus**: scrubs the upstream git history (so your repo doesn't carry boilerplate commits), auto-rewrites `package.json` name and `.agents/project.yaml` `project.project_name`, runs `bun install`, runs the installer, and optionally creates the GitHub repo for you via `gh` — all in one command. The template route is a good fit only if you want the GitHub repo created via the web UI before any local work.
-
-### Manual clone (contributors)
-
-Hacking on the boilerplate **itself** (skills, installer, scripts, docs)? Clone the repo directly:
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/upex-galaxy/agentic-qa-boilerplate.git
-cd agentic-qa-boilerplate
-
-# 2. Install dependencies
-bun install
-
-# 3. Install Playwright browsers
-bun run pw:install
-
-# 4. Copy env template
-cp .env.example .env   # fill in the values, then restart the agent session
-
-# 5. (Optional) Visual orientation — close tab + Ctrl-C when done.
-bun run onboarding
-
-# 6. Run the interactive setup (Engram, skills, MCPs, .env)
-bun setup
-
-# 7. Validate the install
-bun run setup:doctor
-```
-
-> End-users building a new project should NOT clone manually — use `bunx create-agentic-qa@latest` so git history is scrubbed and the project is renamed automatically.
-
-</details>
 
 <br />
 
@@ -302,7 +154,7 @@ Project values (URLs, project key, Jira fields) live in `.agents/project.yaml` a
 
 ## Configuration
 
-This boilerplate has **two configuration systems** that serve different consumers and must not be conflated:
+This repository has **two configuration systems** that serve different consumers and must not be conflated:
 
 | System                     | File                           | Consumer                                                                                                                | Loaded at            |
 | -------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------- |
@@ -389,16 +241,14 @@ bun run test:smoke         # smoke / @critical tests
 │   │   ├── TestFixture.ts        # Layer 4: Unified test fixture
 │   │   ├── api/                  # API components
 │   │   │   ├── ApiBase.ts        # Layer 2: HTTP client base
-│   │   │   └── ExampleApi.ts     # Layer 3: Domain component
+│   │   │   └── AuthApi.ts        # Layer 3: Domain component
 │   │   ├── ui/                   # UI components
 │   │   │   ├── UiBase.ts         # Layer 2: Page base
-│   │   │   └── ExamplePage.ts    # Layer 3: Domain component
-│   │   └── steps/                # Reusable ATC chains (preconditions)
+│   │   │   └── LoginPage.ts      # Layer 3: Domain component
+│   │   └── steps/                # Reusable ATC chains (created with the first one)
 │   │
-│   ├── e2e/                      # E2E test specs
-│   │   └── module-example/       # Example module
-│   ├── integration/              # API integration tests
-│   │   └── module-example/       # Example module
+│   ├── e2e/                      # E2E test specs, one folder per module
+│   ├── integration/              # API integration tests, one folder per module
 │   ├── setup/                    # Test setup files
 │   │   ├── global.setup.ts       # Global setup
 │   │   └── ui-auth.setup.ts      # UI authentication
@@ -461,7 +311,7 @@ bun run test:smoke         # smoke / @critical tests
 
 ## KATA Architecture
 
-This boilerplate implements **KATA** (Komponent Action Test Architecture).
+This repository implements **KATA** (Komponent Action Test Architecture).
 
 ### Architecture Layers
 
@@ -491,23 +341,21 @@ The ATC lives in a component and carries the Jira key; the spec only orchestrate
 
 ```typescript
 // tests/components/ui/LoginPage.ts (the ATC: one complete mini-flow)
-@atc('UPEX-101')
-async loginSuccessfully(credentials: LoginCredentials): Promise<void> {
+@atc('BK-3361')
+async loginWithInvalidCredentials(credentials: LoginCredentials): Promise<void> {
   await this.fillAndSubmitLoginForm(credentials);
-  await expect(this.page).not.toHaveURL(/.*\/login.*/);
+
+  await expect(this.page.getByTestId('login-error')).toHaveText('That email or password is incorrect.');
+  await expect(this.page).toHaveURL(/.*\/login.*/);
 }
 
 // tests/e2e/auth/login.test.ts (the spec)
-import { test } from '@TestFixture';
-import { config } from '@variables';
+test('BK-3361: should show the sign-in error and stay on /login when the password is wrong', async ({ ui }) => {
+  await ui.login.goto();
 
-test.describe('UPEX-100: Login', () => {
-  test('UPEX-101: should log in with valid credentials', async ({ ui }) => {
-    await ui.login.goto();
-    await ui.login.loginSuccessfully({
-      email: config.testUser.email,
-      password: config.testUser.password,
-    });
+  await ui.login.loginWithInvalidCredentials({
+    email: config.testUser.email,
+    password: ui.data.createCredentials().password,
   });
 });
 ```
@@ -736,7 +584,7 @@ prints the ATC coverage summary; it never syncs.
 
 ```typescript
 // The @atc decorator goes on the ATC method, never in the test title
-@atc('UPEX-101')
+@atc('BK-3360')
 async loginSuccessfully(credentials: LoginCredentials): Promise<void> {
   // ...
 }
@@ -767,7 +615,7 @@ touch tests/components/ui/YourPage.ts
 touch tests/components/api/YourApi.ts
 ```
 
-Follow patterns in `ExamplePage.ts` and `ExampleApi.ts`.
+Follow the patterns in `LoginPage.ts` and `AuthApi.ts`, and register the component in `UiFixture.ts` or `ApiFixture.ts`.
 
 ### 3. Add Tests
 
@@ -859,6 +707,6 @@ MIT — see [`LICENSE`](LICENSE).
 
 <div align="center">
 
-<sub><b>You are here</b> — QA boilerplate repo overview for visitors · <b>Next</b>: <code>bunx create-agentic-qa@latest &lt;your-repo-name&gt;</code> to bootstrap · <code>bun run onboarding</code> for the visual repo tour · <a href="INSTALLER.md"><code>INSTALLER.md</code></a> for installer details.</sub>
+<sub><code>bun run onboarding</code> opens the visual repo tour · <a href="INSTALLER.md"><code>INSTALLER.md</code></a> has the installer details.</sub>
 
 </div>

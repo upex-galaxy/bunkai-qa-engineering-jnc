@@ -185,8 +185,9 @@ jobs:
           path: allure-results/
           retention-days: 10
 
+      # Raw test output is not scrubbed, so a public repository never uploads it.
       - name: Upload Test Results
-        if: always()
+        if: always() && github.event.repository.private
         uses: actions/upload-artifact@v7
         with:
           name: sanity-test-results
@@ -194,7 +195,7 @@ jobs:
           retention-days: 10
 
       - name: Upload Playwright Report
-        if: always()
+        if: always() && github.event.repository.private
         uses: actions/upload-artifact@v7
         with:
           name: sanity-playwright-report
@@ -202,7 +203,7 @@ jobs:
           retention-days: 10
 
       - name: Upload Failure Evidence
-        if: failure()
+        if: failure() && github.event.repository.private
         uses: actions/upload-artifact@v7
         with:
           name: sanity-failure-evidence

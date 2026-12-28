@@ -3,16 +3,16 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "",
+  "description": "Automated tests and QA workflow for Bunkai",
   "author": "UPEX Galaxy",
   "license": "MIT",
-  "homepage": "https://github.com/upex-galaxy/agentic-qa-boilerplate#readme",
+  "homepage": "https://github.com/upex-galaxy/bunkai-qa-engineering-jnc#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/upex-galaxy/agentic-qa-boilerplate.git"
+    "url": "git+https://github.com/upex-galaxy/bunkai-qa-engineering-jnc.git"
   },
   "bugs": {
-    "url": "https://github.com/upex-galaxy/agentic-qa-boilerplate/issues"
+    "url": "https://github.com/upex-galaxy/bunkai-qa-engineering-jnc/issues"
   },
   "keywords": [
     "playwright",
