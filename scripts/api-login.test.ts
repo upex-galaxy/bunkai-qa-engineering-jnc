@@ -68,9 +68,7 @@ function scratch(): string {
 interface FetchCall { url: string, body: Record<string, unknown> | null, headers: Record<string, string> }
 
 function stubFetch(calls: FetchCall[], status = 200, payload: Record<string, unknown> = {
-  access_token: 'tok-123',
-  token_type: 'Bearer',
-  expires_in: 3600,
+  pat: { token: 'tok-123' },
 }): typeof fetch {
   return (async (input: unknown, init?: RequestInit) => {
     calls.push({
@@ -177,18 +175,18 @@ describe('runApiLogin', () => {
 
     expect(calls).toHaveLength(1);
     expect(calls[0]?.url).toBe(`${config.apiUrl}${config.auth.loginEndpoint}`);
-    expect(calls[0]?.body).toEqual({ email: config.testUser.email, password: config.testUser.password });
+    expect(calls[0]?.body).toEqual({ email: config.testUser.email, password: config.testUser.password, ...config.auth.tokenRequest });
 
     expect(readFileSync(join(root, 'tokens.env'), 'utf-8')).toBe(`export API_TOKEN_USER_${ENV_UPPER}='tok-123'\n`);
     const meta = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf-8')) as Record<string, { var: string, profile: string | null, expiresIn: number }>;
-    expect(meta[`USER_${ENV_UPPER}`]).toMatchObject({ var: `API_TOKEN_USER_${ENV_UPPER}`, profile: null, expiresIn: 3600 });
+    expect(meta[`USER_${ENV_UPPER}`]).toMatchObject({ var: `API_TOKEN_USER_${ENV_UPPER}`, profile: null, expiresIn: config.auth.tokenLifetimeSeconds });
     expect(JSON.parse(readFileSync(join(root, 'api-state.json'), 'utf-8')) as { token: string, source: string }).toMatchObject({ token: 'tok-123', source: 'api-login' });
   });
 
   test('--profile before the environment isolates the pair and leaves the default untouched', async () => {
     const root = scratch();
     expect(await run([], root, [])).toBe(0);
-    expect(await run(['--profile', 'W1'], root, [], {}, 200, { access_token: 'tok-w1', token_type: 'Bearer', expires_in: 60 })).toBe(0);
+    expect(await run(['--profile', 'W1'], root, [], {}, 200, { pat: { token: 'tok-w1' } })).toBe(0);
 
     expect(readFileSync(join(root, 'profiles', 'W1', 'tokens.env'), 'utf-8')).toContain('\'tok-w1\'');
     expect(readFileSync(join(root, 'tokens.env'), 'utf-8')).toContain('\'tok-123\'');
@@ -225,7 +223,7 @@ describe('runApiLogin', () => {
       delete process.env[`${ENV_UPPER}_ADMIN_EMAIL`];
       delete process.env[`${ENV_UPPER}_ADMIN_PASSWORD`];
     }
-    expect(calls[0]?.body).toEqual({ email: 'qa-admin@example.com', password: 'qa-admin-password' });
+    expect(calls[0]?.body).toEqual({ email: 'qa-admin@example.com', password: 'qa-admin-password', ...config.auth.tokenRequest });
     expect(readFileSync(join(root, 'tokens.env'), 'utf-8')).toContain(`export API_TOKEN_ADMIN_${ENV_UPPER}=`);
     expect(existsSync(join(root, 'api-state.json'))).toBe(false);
   });

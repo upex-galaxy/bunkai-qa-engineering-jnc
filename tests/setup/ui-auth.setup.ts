@@ -20,7 +20,7 @@ setup('UI Setup: authenticate via UI', async ({ ui, page }) => {
     password: config.testUser.password,
   };
 
-  // Register interception before login: the UI calls /api/auth/login right after the NextAuth sign-in.
+  // Register interception before login: the token is only readable in the sign-in response.
   const tokenPromise = page.waitForResponse(
     resp => resp.url().includes(config.auth.tokenEndpoint)
       && resp.request().method() === 'POST'
@@ -42,8 +42,8 @@ setup('UI Setup: authenticate via UI', async ({ ui, page }) => {
     requestBody: { email: credentials.email, password: '***' },
   });
 
-  if (!tokenData?.access_token) {
-    throw new Error('Token response missing access_token');
+  if (!tokenData?.pat?.token) {
+    throw new Error('Sign-in response missing pat.token');
   }
 
   console.log('[UI Setup] Token intercepted successfully');
@@ -52,10 +52,10 @@ setup('UI Setup: authenticate via UI', async ({ ui, page }) => {
   console.log(`[UI Setup] Storage state saved to ${storageStateFile}`);
 
   const apiState: ApiState = {
-    token: tokenData.access_token,
-    tokenType: tokenData.token_type,
-    expiresIn: tokenData.expires_in,
-    refreshToken: tokenData.refresh_token ?? null,
+    token: tokenData.pat.token,
+    tokenType: 'Bearer',
+    expiresIn: config.auth.tokenLifetimeSeconds,
+    refreshToken: null,
     source: 'ui-login',
     createdAt: new Date().toISOString(),
   };

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-11-17T16:53:47.979Z",
+  "generatedAt": "2026-12-26T19:09:35.617Z",
   "components": {
     "api": [
       {
@@ -9,14 +9,14 @@
         "relativePath": "tests/components/api/AuthApi.ts",
         "atcs": [
           {
-            "id": "PROJ-101",
+            "id": "BK-3358",
             "method": "authenticateSuccessfully",
             "line": 22
           },
           {
-            "id": "PROJ-102",
+            "id": "BK-3359",
             "method": "loginWithInvalidCredentials",
-            "line": 46
+            "line": 45
           }
         ]
       },
@@ -62,14 +62,14 @@
         "relativePath": "tests/components/ui/LoginPage.ts",
         "atcs": [
           {
-            "id": "PROJ-111",
+            "id": "BK-3360",
             "method": "loginSuccessfully",
-            "line": 29
+            "line": 30
           },
           {
-            "id": "PROJ-112",
+            "id": "BK-3361",
             "method": "loginWithInvalidCredentials",
-            "line": 37
+            "line": 38
           }
         ]
       }
