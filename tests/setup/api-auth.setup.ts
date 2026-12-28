@@ -14,6 +14,7 @@ setup('API Setup: authenticate via API', async ({ api }) => {
   const credentials = {
     email: config.testUser.email,
     password: config.testUser.password,
+    ...config.auth.tokenRequest,
   };
   const [response, tokenData] = await api.auth.authenticateSuccessfully(credentials);
 
@@ -21,18 +22,17 @@ setup('API Setup: authenticate via API', async ({ api }) => {
     url: response.url(),
     method: 'POST',
     responseBody: tokenData,
-    requestBody: { email: credentials.email, password: '***' },
+    requestBody: { ...credentials, password: '***' },
   });
 
   console.log('[API Setup] Authentication successful');
-  console.log(`[API Setup] Token type: ${tokenData.token_type}`);
-  console.log(`[API Setup] Expires in: ${tokenData.expires_in} seconds`);
+  console.log(`[API Setup] Token expires at: ${tokenData.pat.expires_at}`);
 
   const apiState: ApiState = {
-    token: tokenData.access_token,
-    tokenType: tokenData.token_type,
-    expiresIn: tokenData.expires_in,
-    refreshToken: tokenData.refresh_token ?? null,
+    token: tokenData.pat.token,
+    tokenType: 'Bearer',
+    expiresIn: config.auth.tokenLifetimeSeconds,
+    refreshToken: null,
     source: 'api-login',
     createdAt: new Date().toISOString(),
   };
