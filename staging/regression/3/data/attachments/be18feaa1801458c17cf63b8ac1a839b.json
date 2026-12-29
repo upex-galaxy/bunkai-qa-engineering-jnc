@@ -1,0 +1,24 @@
+{
+  "user": {
+    "id": "ef37aee7-b7a1-4ce1-9cf7-a2b284b302f1",
+    "email": "***"
+  },
+  "session": {
+    "access_token": "***",
+    "refresh_token": "***",
+    "expires_at": 1798524507,
+    "token_type": "***"
+  },
+  "pat": {
+    "token": "***",
+    "id": "41481def-9816-40e9-967e-2eba74ad94ec",
+    "name": "qa-automation",
+    "scopes": [
+      "atc:read",
+      "atc:write",
+      "run:execute"
+    ],
+    "expires_at": "2026-12-30T05:08:27.953+00:00"
+  },
+  "warning": "Store the PAT token now — it cannot be retrieved later."
+}
