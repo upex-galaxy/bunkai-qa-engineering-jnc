@@ -1,0 +1,24 @@
+{
+  "user": {
+    "id": "ef37aee7-b7a1-4ce1-9cf7-a2b284b302f1",
+    "email": "***"
+  },
+  "session": {
+    "access_token": "***",
+    "refresh_token": "***",
+    "expires_at": 1798624969,
+    "token_type": "***"
+  },
+  "pat": {
+    "token": "***",
+    "id": "c020cb5a-a7a5-4904-9e64-229e2ec1dc1e",
+    "name": "cli-signin",
+    "scopes": [
+      "atc:read",
+      "atc:write",
+      "run:execute"
+    ],
+    "expires_at": null
+  },
+  "warning": "Store the PAT token now — it cannot be retrieved later."
+}
