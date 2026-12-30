@@ -1,0 +1,1 @@
+{"id":"76d95f9e279c44f6ca8830ec7118790c.38e616430f1b804eac9ad2f7150c1290","fullName":"integration/auth/user-session.test.ts › BK-1786: User Session API › BK-1786: should answer 401 when no token is sent","name":"BK-1786: should answer 401 when no token is sent","status":"passed","testResultsByEnv":{"default":"ed3443322239821d534f2fbb17404112"}}
