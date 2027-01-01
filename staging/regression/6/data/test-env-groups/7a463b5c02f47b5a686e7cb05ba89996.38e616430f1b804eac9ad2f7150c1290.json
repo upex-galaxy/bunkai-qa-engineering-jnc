@@ -1,0 +1,1 @@
+{"id":"7a463b5c02f47b5a686e7cb05ba89996.38e616430f1b804eac9ad2f7150c1290","fullName":"integration/auth/user-session.test.ts › BK-1786: User Session API › BK-1786: should return the current user when the token is valid","name":"BK-1786: should return the current user when the token is valid","status":"passed","testResultsByEnv":{"default":"269caa5d4f1b4967984fc979718f5036"}}
