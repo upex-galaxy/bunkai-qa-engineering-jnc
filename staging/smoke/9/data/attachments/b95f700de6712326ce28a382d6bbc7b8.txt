@@ -1,0 +1,8 @@
+[API Setup] Starting API authentication...
+[API Setup] Target: https://staging-upexbunkai.vercel.app/api/v1/auth/signin
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/auth/signin
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me
+✅ [BK-3358] authenticateSuccessfully - PASS (758ms)
+[API Setup] Authentication successful
+[API Setup] Token expires at: 2027-01-03T08:51:30.997+00:00
+[API Setup] Token saved to .auth/api-state.json
